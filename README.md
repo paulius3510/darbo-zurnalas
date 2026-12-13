@@ -20,13 +20,14 @@ Darbo valandų ir medžiagų sekimo PWA aplikacija plytelių klojimo verslui.
 
 ## Tech Stack
 
-- **Frontend:** React 18 + TypeScript
-- **Styling:** TailwindCSS 3.4
-- **Build:** Vite 6
+- **Frontend:** React 19 + TypeScript
+- **Styling:** TailwindCSS 4
+- **Build:** Vite 8
 - **Icons:** Lucide React
 - **Auth:** Firebase Authentication (Google)
 - **Database:** Firebase Firestore
 - **Deployment:** GitHub Pages
+- **Naršyklės:** Safari 16.4+, Chrome 111+, Firefox 128+ (iPhone 8 ir naujesni)
 
 ## Installation
 
