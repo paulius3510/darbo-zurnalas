@@ -1,8 +1,3 @@
-// Grynos funkcijos, kurios paverčia programos objektus į Firestore dokumentus.
-// Laukų sąrašai ir tipai privalo sutapti su firestore.rules (validProject /
-// validWorkEntry / validMaterial): taisyklės atmeta papildomus laukus ir
-// neteisingus tipus, todėl viskas, kas įrašoma, pereina per šias funkcijas.
-
 export type ProjectDoc = {
   id: string;
   name: string;
@@ -10,7 +5,7 @@ export type ProjectDoc = {
   address: string;
   hourlyRate: number;
   paidAmount: number;
-  status: string; // rules allow only 'active' | 'completed'; toProjectDoc normalizes
+  status: string;
   isPublic: boolean;
   createdAt: string;
   uid: string;

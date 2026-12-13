@@ -35,7 +35,7 @@ interface Project {
   createdAt: string;
 }
 
-const generateId = () => Math.random().toString(36).substr(2, 9);
+const generateId = () => Math.random().toString(36).slice(2, 11);
 const getTodayDate = () => new Date().toISOString().split('T')[0];
 
 const calculateHours = (start: string, end: string): number => {
@@ -84,7 +84,6 @@ const groupWorkEntriesByDate = (entries: { date: string; hours: number }[]) => {
     .map(([date, hours]) => ({ date, hours }));
 };
 
-// Public Invoice View Component (for clients)
 function PublicInvoiceView({ projectId }: { projectId: string }) {
   const [data, setData] = useState<FirebaseAPI.PublicProjectData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -242,7 +241,6 @@ export default function WorkHoursJournal() {
   const [dataLoading, setDataLoading] = useState(false);
   const [editingEntryId, setEditingEntryId] = useState<string | null>(null);
 
-  // Check for public view URL parameter
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const viewId = params.get('v');
@@ -251,7 +249,6 @@ export default function WorkHoursJournal() {
     }
   }, []);
 
-  // Auth state listener
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser);
@@ -260,7 +257,6 @@ export default function WorkHoursJournal() {
     return unsubscribe;
   }, []);
 
-  // Load data when user is authenticated
   useEffect(() => {
     if (!user) return;
     setDataLoading(true);
@@ -553,12 +549,10 @@ export default function WorkHoursJournal() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Public Invoice View (for clients)
   if (publicViewId) {
     return <PublicInvoiceView projectId={publicViewId} />;
   }
 
-  // Auth loading
   if (authLoading) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">

@@ -1,4 +1,3 @@
-import 'firebase/compat/firestore';
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 import {
@@ -10,9 +9,7 @@ import {
 import { collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, where } from 'firebase/firestore';
 
 const rules = readFileSync('firestore.rules', 'utf8');
-const ownerMatch = rules.match(/function ownerUid\(\)\s*\{\s*return '([^']+)';/);
-// Until the rules define ownerUid(), fall back to a fixed id so the suite still runs (and fails).
-const OWNER = ownerMatch ? ownerMatch[1] : 'owner-uid';
+const OWNER = rules.match(/function ownerUid\(\)\s*\{\s*return '([^']+)';/)![1];
 const STRANGER = 'stranger-uid';
 
 const PUBLIC_PROJECT = 'pub000001';

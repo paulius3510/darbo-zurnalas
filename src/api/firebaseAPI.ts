@@ -18,25 +18,17 @@ import {
   type WorkEntryDoc,
 } from './documents';
 
-// Firestore document shapes live in documents.ts (shared with the mappers
-// and mirrored by firestore.rules); these aliases keep the public API names.
-export type Project = ProjectDoc;
-export type WorkEntry = WorkEntryDoc;
-export type MaterialEntry = MaterialDoc;
-
 export interface PublicProjectData {
-  project: Project;
-  workEntries: WorkEntry[];
-  materials: MaterialEntry[];
+  project: ProjectDoc;
+  workEntries: WorkEntryDoc[];
+  materials: MaterialDoc[];
 }
 
 export interface AllData {
-  projects: Project[];
-  workEntries: WorkEntry[];
-  materials: MaterialEntry[];
+  projects: ProjectDoc[];
+  workEntries: WorkEntryDoc[];
+  materials: MaterialDoc[];
 }
-
-// --- Read ---
 
 export async function getAllData(uid: string): Promise<AllData> {
   const [projectsSnap, workSnap, materialsSnap] = await Promise.all([
@@ -46,9 +38,9 @@ export async function getAllData(uid: string): Promise<AllData> {
   ]);
 
   return {
-    projects: projectsSnap.docs.map((d) => d.data() as Project),
-    workEntries: workSnap.docs.map((d) => d.data() as WorkEntry),
-    materials: materialsSnap.docs.map((d) => d.data() as MaterialEntry),
+    projects: projectsSnap.docs.map((d) => d.data() as ProjectDoc),
+    workEntries: workSnap.docs.map((d) => d.data() as WorkEntryDoc),
+    materials: materialsSnap.docs.map((d) => d.data() as MaterialDoc),
   };
 }
 
@@ -62,15 +54,13 @@ export async function getPublicProjectData(projectId: string): Promise<PublicPro
   ]);
 
   return {
-    project: projectSnap.data() as Project,
-    workEntries: workSnap.docs.map((d) => d.data() as WorkEntry),
-    materials: materialsSnap.docs.map((d) => d.data() as MaterialEntry),
+    project: projectSnap.data() as ProjectDoc,
+    workEntries: workSnap.docs.map((d) => d.data() as WorkEntryDoc),
+    materials: materialsSnap.docs.map((d) => d.data() as MaterialDoc),
   };
 }
 
-// --- Projects ---
-
-export async function saveProject(project: Project): Promise<void> {
+export async function saveProject(project: ProjectDoc): Promise<void> {
   await setDoc(doc(db, 'projects', project.id), toProjectDoc(project));
 }
 
@@ -78,9 +68,7 @@ export async function deleteProject(id: string): Promise<void> {
   await deleteDoc(doc(db, 'projects', id));
 }
 
-// --- Work Entries ---
-
-export async function saveWorkEntry(entry: WorkEntry): Promise<void> {
+export async function saveWorkEntry(entry: WorkEntryDoc): Promise<void> {
   await setDoc(doc(db, 'workEntries', entry.id), toWorkEntryDoc(entry));
 }
 
@@ -88,13 +76,10 @@ export async function deleteWorkEntry(id: string): Promise<void> {
   await deleteDoc(doc(db, 'workEntries', id));
 }
 
-// --- Materials ---
-
-export async function saveMaterial(material: MaterialEntry): Promise<void> {
+export async function saveMaterial(material: MaterialDoc): Promise<void> {
   await setDoc(doc(db, 'materials', material.id), toMaterialDoc(material));
 }
 
 export async function deleteMaterial(id: string): Promise<void> {
   await deleteDoc(doc(db, 'materials', id));
 }
-
