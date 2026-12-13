@@ -1,76 +1,34 @@
-const CACHE_NAME = 'darbo-zurnalas-v5';
-const urlsToCache = [
-  '/darbo-zurnalas/',
-  '/darbo-zurnalas/index.html'
-];
+const CACHE = 'darbo-zurnalas-v6';
 
-// Install event - cache important assets
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => {
-        console.log('Opened cache');
-        return cache.addAll(urlsToCache);
-      })
-      .catch((error) => {
-        console.log('Cache installation failed:', error);
-      })
-  );
   self.skipWaiting();
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.add('/darbo-zurnalas/')));
 });
 
-// Activate event - clean up old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            console.log('Deleting old cache:', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    caches.keys()
+      .then((names) => Promise.all(
+        names
+          .filter((name) => name.startsWith('darbo-zurnalas-') && name !== CACHE)
+          .map((name) => caches.delete(name))
+      ))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// Fetch event - network first, then cache fallback
 self.addEventListener('fetch', (event) => {
-  // Skip service worker for Firebase API requests
-  if (event.request.url.includes('googleapis.com') ||
-      event.request.url.includes('firebaseio.com')) {
-    return;
-  }
-
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        // Clone the response
-        const responseToCache = response.clone();
-
-        // Cache the fetched response
-        caches.open(CACHE_NAME)
-          .then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-
-        return response;
-      })
-      .catch(() => {
-        // If network fails, try cache
-        return caches.match(event.request)
-          .then((response) => {
-            if (response) {
-              return response;
-            }
-            // If not in cache, return offline page or error
-            return new Response('Offline - no cached version available', {
-              status: 503,
-              statusText: 'Service Unavailable'
-            });
-          });
-      })
-  );
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  event.respondWith(networkFirst(event, url.pathname));
 });
+
+async function networkFirst(event, key) {
+  const cache = await caches.open(CACHE);
+  const response = await fetch(event.request).catch(() => null);
+  if (response?.ok) {
+    event.waitUntil(cache.put(key, response.clone()));
+    return response;
+  }
+  return (await cache.match(key)) ?? response ?? Response.error();
+}
