@@ -281,8 +281,8 @@ export default function WorkHoursJournal() {
     });
   }, [user]);
 
-  const handleLogin = () => signInWithPopup(auth, googleProvider);
-  const handleLogout = () => signOut(auth);
+  const handleLogin = () => signInWithPopup(auth, googleProvider).catch(() => alert('Innskráning tókst ekki'));
+  const handleLogout = () => signOut(auth).catch(() => alert('Útskráning tókst ekki'));
 
   const getProjectSummary = (project: Project) => {
     const totalHours = project.workEntries.reduce((sum, e) => sum + e.hours, 0);
