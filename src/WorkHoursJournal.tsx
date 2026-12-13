@@ -646,8 +646,8 @@ export default function WorkHoursJournal() {
                   </div>
                   <div className="flex gap-2 mt-3">
                     {project.status === 'completed'
-                      ? <span className="text-xs px-2 py-1 rounded bg-blue-100 text-blue-700">Lokið</span>
-                      : <span className="text-xs px-2 py-1 rounded bg-green-100 text-green-700">Virkt</span>
+                      ? <span className="text-xs px-2 py-1 rounded-sm bg-blue-100 text-blue-700">Lokið</span>
+                      : <span className="text-xs px-2 py-1 rounded-sm bg-green-100 text-green-700">Virkt</span>
                     }
                   </div>
                 </div>
@@ -746,18 +746,18 @@ export default function WorkHoursJournal() {
                       </span>
                     </div>
                     {(entries as WorkEntry[]).map(entry => (
-                      <div key={entry.id} className="bg-white p-3 rounded-lg border shadow-sm ml-2">
+                      <div key={entry.id} className="bg-white p-3 rounded-lg border shadow-xs ml-2">
                         {editingEntryId === entry.id ? (
                           <>
                             <div className="flex flex-wrap gap-2 items-center">
-                              <input type="date" value={entry.date} onChange={e => updateWorkEntry(entry.id, 'date', e.target.value)} className="border rounded px-2 py-1 text-sm" />
-                              <input type="time" value={entry.startTime} onChange={e => updateWorkEntry(entry.id, 'startTime', e.target.value)} className="border rounded px-2 py-1 text-sm w-24" />
+                              <input type="date" value={entry.date} onChange={e => updateWorkEntry(entry.id, 'date', e.target.value)} className="border rounded-sm px-2 py-1 text-sm" />
+                              <input type="time" value={entry.startTime} onChange={e => updateWorkEntry(entry.id, 'startTime', e.target.value)} className="border rounded-sm px-2 py-1 text-sm w-24" />
                               <span>-</span>
-                              <input type="time" value={entry.endTime} onChange={e => updateWorkEntry(entry.id, 'endTime', e.target.value)} className="border rounded px-2 py-1 text-sm w-24" />
+                              <input type="time" value={entry.endTime} onChange={e => updateWorkEntry(entry.id, 'endTime', e.target.value)} className="border rounded-sm px-2 py-1 text-sm w-24" />
                               <span className="font-semibold text-blue-600">{entry.hours} klst</span>
                               <button onClick={() => deleteWorkEntry(entry.id)} className="text-red-500 ml-auto hover:text-red-700"><Trash2 size={18} /></button>
                             </div>
-                            <input type="text" placeholder="Athugasemdir..." value={entry.notes} onChange={e => updateWorkEntry(entry.id, 'notes', e.target.value)} onBlur={() => syncWorkEntryOnBlur(entry.id)} className="w-full border rounded px-2 py-1 text-sm mt-2" />
+                            <input type="text" placeholder="Athugasemdir..." value={entry.notes} onChange={e => updateWorkEntry(entry.id, 'notes', e.target.value)} onBlur={() => syncWorkEntryOnBlur(entry.id)} className="w-full border rounded-sm px-2 py-1 text-sm mt-2" />
                             <button onClick={() => { syncWorkEntryOnBlur(entry.id); setEditingEntryId(null); }} className="mt-2 text-sm text-blue-600 flex items-center gap-1 hover:text-blue-800">
                               <Check size={14} /> Lokið
                             </button>
@@ -797,14 +797,14 @@ export default function WorkHoursJournal() {
                       </span>
                     </div>
                     {(materials as MaterialEntry[]).map(material => (
-                      <div key={material.id} className="bg-white p-3 rounded-lg border shadow-sm ml-2">
+                      <div key={material.id} className="bg-white p-3 rounded-lg border shadow-xs ml-2">
                         {editingEntryId === material.id ? (
                           <>
                             <div className="flex flex-wrap gap-2 items-center">
-                              <input type="date" value={material.date} onChange={e => updateMaterial(material.id, 'date', e.target.value)} className="border rounded px-2 py-1 text-sm" />
-                              <input type="text" placeholder="Heiti efnis" value={material.name} onChange={e => updateMaterial(material.id, 'name', e.target.value)} onBlur={() => syncMaterialOnBlur(material.id)} className="border rounded px-2 py-1 text-sm flex-1 min-w-32" />
-                              <input type="text" placeholder="Magn" value={material.quantity} onChange={e => updateMaterial(material.id, 'quantity', e.target.value)} onBlur={() => syncMaterialOnBlur(material.id)} className="border rounded px-2 py-1 text-sm w-20" />
-                              <input type="number" placeholder="Verð" value={material.amount || ''} onChange={e => updateMaterial(material.id, 'amount', e.target.value)} onBlur={() => syncMaterialOnBlur(material.id)} className="border rounded px-2 py-1 text-sm w-24" />
+                              <input type="date" value={material.date} onChange={e => updateMaterial(material.id, 'date', e.target.value)} className="border rounded-sm px-2 py-1 text-sm" />
+                              <input type="text" placeholder="Heiti efnis" value={material.name} onChange={e => updateMaterial(material.id, 'name', e.target.value)} onBlur={() => syncMaterialOnBlur(material.id)} className="border rounded-sm px-2 py-1 text-sm flex-1 min-w-32" />
+                              <input type="text" placeholder="Magn" value={material.quantity} onChange={e => updateMaterial(material.id, 'quantity', e.target.value)} onBlur={() => syncMaterialOnBlur(material.id)} className="border rounded-sm px-2 py-1 text-sm w-20" />
+                              <input type="number" placeholder="Verð" value={material.amount || ''} onChange={e => updateMaterial(material.id, 'amount', e.target.value)} onBlur={() => syncMaterialOnBlur(material.id)} className="border rounded-sm px-2 py-1 text-sm w-24" />
                               <button onClick={() => deleteMaterial(material.id)} className="text-red-500 hover:text-red-700"><Trash2 size={18} /></button>
                             </div>
                             <button onClick={() => { syncMaterialOnBlur(material.id); setEditingEntryId(null); }} className="mt-2 text-sm text-blue-600 flex items-center gap-1 hover:text-blue-800">
@@ -829,11 +829,11 @@ export default function WorkHoursJournal() {
 
           {/* Edit Project Modal */}
           {showEditProject && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
               <div className="bg-white rounded-lg p-4 w-full max-w-md">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-semibold">Breyta verkefni</h3>
-                  <button onClick={() => setShowEditProject(false)} className="hover:bg-gray-100 p-1 rounded"><X size={20} /></button>
+                  <button onClick={() => setShowEditProject(false)} className="hover:bg-gray-100 p-1 rounded-sm"><X size={20} /></button>
                 </div>
                 <div className="space-y-3">
                   <input type="text" placeholder="Heiti" value={editProjectData.name} onChange={e => setEditProjectData({...editProjectData, name: e.target.value})} className="w-full border rounded-lg px-3 py-2" />
@@ -887,11 +887,11 @@ export default function WorkHoursJournal() {
 
           {/* Import Modal */}
           {showImport && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
               <div className="bg-white rounded-lg p-4 w-full max-w-md">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-semibold">Flytja inn gögn (JSON)</h3>
-                  <button onClick={() => setShowImport(false)} className="hover:bg-gray-100 p-1 rounded"><X size={20} /></button>
+                  <button onClick={() => setShowImport(false)} className="hover:bg-gray-100 p-1 rounded-sm"><X size={20} /></button>
                 </div>
                 <textarea value={importData} onChange={e => setImportData(e.target.value)} placeholder='{"efni": [{"heiti": "Flísar", "magn": "10 m²", "verd": 50000}], "vinna": [{"dags": "2024-01-15", "stundir": 8}]}' className="w-full border rounded-lg px-3 py-2 h-40 font-mono text-sm" />
                 <button onClick={handleImport} className="w-full mt-3 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700">Flytja inn</button>
@@ -901,11 +901,11 @@ export default function WorkHoursJournal() {
 
           {/* Invoice Modal */}
           {showInvoice && (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 overflow-y-auto">
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto">
               <div className="bg-white rounded-lg w-full max-w-xl my-4">
                 <div className="flex justify-between items-center p-4 border-b print-hidden">
                   <h3 className="font-bold">Reikningur</h3>
-                  <button onClick={() => setShowInvoice(false)} className="hover:bg-gray-100 p-1 rounded"><X size={24} /></button>
+                  <button onClick={() => setShowInvoice(false)} className="hover:bg-gray-100 p-1 rounded-sm"><X size={24} /></button>
                 </div>
 
                 <div className="max-h-[70vh] overflow-y-auto print:max-h-none print:overflow-visible">
@@ -990,11 +990,11 @@ export default function WorkHoursJournal() {
                           type="text"
                           value={`${window.location.origin}${window.location.pathname}?v=${selectedProject.id}`}
                           readOnly
-                          className="flex-1 border rounded px-2 py-1 text-xs bg-white text-gray-600"
+                          className="flex-1 border rounded-sm px-2 py-1 text-xs bg-white text-gray-600"
                         />
                         <button
                           onClick={copyPublicUrl}
-                          className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+                          className={`px-3 py-1 rounded-sm text-sm font-medium transition-colors ${
                             copied
                               ? 'bg-green-100 text-green-700'
                               : 'bg-blue-100 text-blue-700 hover:bg-blue-200'
