@@ -47,7 +47,7 @@ const calculateHours = (start: string, end: string): number => {
 };
 
 const formatCurrency = (amount: number): string => {
-  return new Intl.NumberFormat('is-IS').format(amount) + ' kr';
+  return new Intl.NumberFormat('de-DE').format(amount) + ' kr';
 };
 
 const formatDate = (dateStr: string): string => {
