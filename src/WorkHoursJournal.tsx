@@ -600,8 +600,8 @@ export default function WorkHoursJournal() {
             <div className="bg-white p-4 rounded-lg shadow-md border">
               <h3 className="font-semibold mb-3">Nýtt verkefni</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <input type="text" placeholder="Heiti verkefnis" value={newProject.name} onChange={e => setNewProject({ ...newProject, name: e.target.value })} className="border rounded-lg px-3 py-2" />
                 <input type="text" placeholder="Viðskiptavinur" value={newProject.client} onChange={e => setNewProject({ ...newProject, client: e.target.value })} className="border rounded-lg px-3 py-2" />
+                <input type="text" placeholder="Heiti verkefnis" value={newProject.name} onChange={e => setNewProject({ ...newProject, name: e.target.value })} className="border rounded-lg px-3 py-2" />
                 <input type="text" placeholder="Heimilisfang" value={newProject.address} onChange={e => setNewProject({ ...newProject, address: e.target.value })} className="border rounded-lg px-3 py-2" />
                 <input type="number" placeholder="Tímagjald (kr/klst)" value={newProject.hourlyRate || ''} onChange={e => setNewProject({ ...newProject, hourlyRate: Number(e.target.value) })} className="border rounded-lg px-3 py-2" />
               </div>
@@ -634,8 +634,8 @@ export default function WorkHoursJournal() {
                 .map(project => (
                 <div key={project.id} onClick={() => { setSelectedProject(project); setCurrentView('project'); }} className={`bg-white p-4 rounded-lg shadow-md border cursor-pointer hover:shadow-lg ${project.status === 'completed' ? 'opacity-60' : ''}`}>
                   <div>
-                    <h3 className="font-semibold text-lg text-gray-800">{project.name || project.client}</h3>
-                    {project.name && project.client && <p className="text-gray-600">{project.client}</p>}
+                    <h3 className="font-semibold text-lg text-gray-800">{project.client || project.name}</h3>
+                    {project.client && project.name && <p className="text-gray-600">{project.name}</p>}
                     <p className="text-gray-500 text-sm">{project.address}</p>
                   </div>
                   <div className="flex gap-2 mt-3">
@@ -667,8 +667,8 @@ export default function WorkHoursJournal() {
               <ArrowLeft size={24} />
             </button>
             <div className="flex-1">
-              <h1 className="text-xl font-bold text-gray-800">{selectedProject.name || selectedProject.client || 'Verkefni'}</h1>
-              <p className="text-gray-600">{selectedProject.client} - {selectedProject.address}</p>
+              <h1 className="text-xl font-bold text-gray-800">{selectedProject.client || selectedProject.name || 'Verkefni'}</h1>
+              <p className="text-gray-600">{[selectedProject.client && selectedProject.name, selectedProject.address].filter(Boolean).join(' - ')}</p>
             </div>
             <button onClick={openEditProject} className="p-2 bg-gray-200 rounded-lg hover:bg-gray-300">
               <Edit2 size={20} />
@@ -830,8 +830,8 @@ export default function WorkHoursJournal() {
                   <button onClick={() => setShowEditProject(false)} className="hover:bg-gray-100 p-1 rounded-sm"><X size={20} /></button>
                 </div>
                 <div className="space-y-3">
-                  <input type="text" placeholder="Heiti" value={editProjectData.name} onChange={e => setEditProjectData({...editProjectData, name: e.target.value})} className="w-full border rounded-lg px-3 py-2" />
                   <input type="text" placeholder="Viðskiptavinur" value={editProjectData.client} onChange={e => setEditProjectData({...editProjectData, client: e.target.value})} className="w-full border rounded-lg px-3 py-2" />
+                  <input type="text" placeholder="Heiti" value={editProjectData.name} onChange={e => setEditProjectData({...editProjectData, name: e.target.value})} className="w-full border rounded-lg px-3 py-2" />
                   <input type="text" placeholder="Heimilisfang" value={editProjectData.address} onChange={e => setEditProjectData({...editProjectData, address: e.target.value})} className="w-full border rounded-lg px-3 py-2" />
                   <input type="number" placeholder="Tímagjald" value={editProjectData.hourlyRate || ''} onChange={e => setEditProjectData({...editProjectData, hourlyRate: Number(e.target.value)})} className="w-full border rounded-lg px-3 py-2" />
                   <input type="number" placeholder="Greitt (sumokėta)" value={editProjectData.paidAmount || ''} onChange={e => setEditProjectData({...editProjectData, paidAmount: Number(e.target.value)})} className="w-full border rounded-lg px-3 py-2" />
