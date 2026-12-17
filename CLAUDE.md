@@ -40,8 +40,10 @@ src/api/documents.ts      the three Firestore document types plus pure
                           mappers (toProjectDoc / toWorkEntryDoc /
                           toMaterialDoc) that every save goes through;
                           field lists mirror firestore.rules
+src/importPlan.ts         pure Import planner: pasted JSON -> entries to
+                          add / change / delete; also calculateHours
 tests/                    vitest: firestore.rules.test.ts (emulator) +
-                          documents.test.ts (pure)
+                          documents.test.ts, importPlan.test.ts (pure)
 ```
 
 Three top-level Firestore collections: `projects`, `workEntries`,
@@ -86,6 +88,15 @@ ID-guessing risk).
     rules file, so the suite works with any uid.
 - Public invoice: `?v=<projectId>` (handled in `WorkHoursJournal.tsx`);
   the owner toggles `isPublic` in the Edit Project modal.
+- Import corrections: an item with `id` changes only the fields given,
+  `eyda` lists ids to delete; every id must belong to the open project or
+  nothing is saved. Changes and deletes go in one `writeBatch`, so a merge
+  never half-applies; new entries are saved one by one, because a batch
+  allows only 20 rule `get()` calls and each entry write makes one.
+- Live data: Claude reads Firestore only through the Firebase MCP tool
+  `firestore_query_collection` (local scope, read-only) and never writes
+  there directly; corrections go to the user as Import JSON (format in
+  `CLAUDE_IMPORT_TEMPLATE.md`).
 
 ## Known Quirks & Tradeoffs
 

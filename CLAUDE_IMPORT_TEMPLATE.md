@@ -94,6 +94,25 @@ Claude AI atsakymas:
 
 ---
 
+## Esamų įrašų taisymas
+
+Elementas su `id` pataiso esamą atidaryto projekto įrašą: keičiami tik nurodyti laukai. `eyda` – ištrinamų įrašų ID sąrašas. Programėlė ID nerodo, juos galima rasti Firestore.
+
+```json
+{
+  "efni": [
+    {"id": "k3j9x2m1p", "dags": "2025-01-20", "magn": "6 pokar", "verd": 27000}
+  ],
+  "eyda": ["a8f2k1m0q", "z7c4n2b5r"]
+}
+```
+
+- Jei bent vieno ID atidarytame projekte nėra, programėlė nieko neįrašo.
+- Prieš įrašydama programėlė parodo, kiek įrašų bus pridėta (Bæta við), pakeista (Breyta) ir ištrinta (Eyða).
+- Pakeitus `byrjun` ar `lok` be `stundir`, valandos perskaičiuojamos.
+
+---
+
 ## Dažni Medžiagų Vertimai (IS)
 
 | Lietuviškai / Angliškai | Islandiškai |

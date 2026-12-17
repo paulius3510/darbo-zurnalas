@@ -11,7 +11,7 @@ Darbo valandų ir medžiagų sekimo PWA aplikacija plytelių klojimo verslui.
 - Projektų valdymas (klientai, adresai, valandiniai įkainiai)
 - Darbo valandų sekimas (data, pradžia, pabaiga, pastabos)
 - Medžiagų sekimas (data, pavadinimas, kiekis, kaina)
-- JSON importo funkcija (šablonas Claude AI pagalbai: `CLAUDE_IMPORT_TEMPLATE.md`)
+- JSON importas: nauji įrašai ir esamų taisymas (šablonas Claude AI pagalbai: `CLAUDE_IMPORT_TEMPLATE.md`)
 - Profesionalus Reikningur su išsamia informacija
 - Public Invoice nuoroda klientui per `isPublic` jungiklį (dalintis per SMS/email)
 - PWA support (veikia offline, galima įdiegti telefone)

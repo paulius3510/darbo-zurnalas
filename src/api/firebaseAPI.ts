@@ -7,6 +7,7 @@ import {
   getDoc,
   query,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import { db } from '../firebase';
 import {
@@ -82,4 +83,18 @@ export async function saveMaterial(material: MaterialDoc): Promise<void> {
 
 export async function deleteMaterial(id: string): Promise<void> {
   await deleteDoc(doc(db, 'materials', id));
+}
+
+export async function saveChanges(changes: {
+  workEntries: WorkEntryDoc[];
+  materials: MaterialDoc[];
+  deletedWorkEntryIds: string[];
+  deletedMaterialIds: string[];
+}): Promise<void> {
+  const batch = writeBatch(db);
+  changes.workEntries.forEach(e => batch.set(doc(db, 'workEntries', e.id), toWorkEntryDoc(e)));
+  changes.materials.forEach(m => batch.set(doc(db, 'materials', m.id), toMaterialDoc(m)));
+  changes.deletedWorkEntryIds.forEach(id => batch.delete(doc(db, 'workEntries', id)));
+  changes.deletedMaterialIds.forEach(id => batch.delete(doc(db, 'materials', id)));
+  await batch.commit();
 }

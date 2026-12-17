@@ -3,6 +3,7 @@ import { Plus, Trash2, FileText, ArrowLeft, Clock, Package, Calculator, Download
 import { signInWithPopup, onAuthStateChanged, signOut, User } from 'firebase/auth';
 import { auth, googleProvider } from './firebase';
 import * as FirebaseAPI from './api/firebaseAPI';
+import { calculateHours, planImport } from './importPlan';
 
 interface WorkEntry {
   id: string;
@@ -37,14 +38,6 @@ interface Project {
 
 const generateId = () => Math.random().toString(36).slice(2, 11);
 const getTodayDate = () => new Date().toISOString().split('T')[0];
-
-const calculateHours = (start: string, end: string): number => {
-  if (!start || !end) return 0;
-  const [sh, sm] = start.split(':').map(Number);
-  const [eh, em] = end.split(':').map(Number);
-  const diff = (eh * 60 + em) - (sh * 60 + sm);
-  return Math.max(0, Math.round(diff / 60 * 100) / 100);
-};
 
 const formatCurrency = (amount: number): string => {
   return new Intl.NumberFormat('de-DE').format(amount) + ' kr';
@@ -488,56 +481,41 @@ export default function WorkHoursJournal() {
 
   const handleImport = async () => {
     if (!selectedProject || !importData.trim() || !user) return;
+    let plan;
     try {
-      const data = JSON.parse(importData);
-      let updated = { ...selectedProject };
-      const newMaterialsList: MaterialEntry[] = [];
-      const newWorkList: WorkEntry[] = [];
+      plan = planImport(JSON.parse(importData), selectedProject, generateId, getTodayDate());
+    } catch {
+      alert('Villa í JSON sniði');
+      return;
+    }
+    if ('missing' in plan) {
+      alert(`Fannst ekki í verkefninu: ${plan.missing.join(', ')}`);
+      return;
+    }
+    const { added, changed, deleted } = plan;
+    const count = (group: { workEntries: unknown[]; materials: unknown[] }) => group.workEntries.length + group.materials.length;
+    if (!confirm(`Bæta við: ${count(added)}\nBreyta: ${count(changed)}\nEyða: ${count(deleted)}\n\nHalda áfram?`)) return;
 
-      if (data.efni && Array.isArray(data.efni)) {
-        const newMaterials = data.efni.map((m: any) => ({
-          id: generateId(),
-          date: m.dags || m.date || getTodayDate(),
-          name: m.heiti || m.name || '',
-          quantity: m.magn || m.quantity || '',
-          amount: Number(m.verd || m.amount) || 0
-        }));
-        newMaterialsList.push(...newMaterials);
-        updated.materials = [...updated.materials, ...newMaterials];
-      }
-      if (data.vinna && Array.isArray(data.vinna)) {
-        const newWork = data.vinna.map((w: any) => {
-          const startTime = w.byrjun || w.start || '08:00';
-          const endTime = w.lok || w.end || '16:00';
-          const hours = w.stundir || w.hours || calculateHours(startTime, endTime);
-          return {
-            id: generateId(),
-            date: w.dags || w.date || getTodayDate(),
-            startTime,
-            endTime,
-            hours,
-            notes: w.athugasemd || w.notes || ''
-          };
+    updateProject({ ...selectedProject, workEntries: plan.workEntries, materials: plan.materials });
+    const owner = { projectId: selectedProject.id, uid: user.uid };
+    try {
+      if (count(changed) || count(deleted)) {
+        await FirebaseAPI.saveChanges({
+          workEntries: changed.workEntries.map(e => ({ ...e, ...owner })),
+          materials: changed.materials.map(m => ({ ...m, ...owner })),
+          deletedWorkEntryIds: deleted.workEntries,
+          deletedMaterialIds: deleted.materials,
         });
-        newWorkList.push(...newWork);
-        updated.workEntries = [...updated.workEntries, ...newWork];
       }
-      updateProject(updated);
-
       await Promise.all([
-        ...newMaterialsList.map(m =>
-          FirebaseAPI.saveMaterial({ ...m, projectId: selectedProject.id, uid: user.uid })
-        ),
-        ...newWorkList.map(e =>
-          FirebaseAPI.saveWorkEntry({ ...e, projectId: selectedProject.id, uid: user.uid })
-        ),
+        ...added.materials.map(m => FirebaseAPI.saveMaterial({ ...m, ...owner })),
+        ...added.workEntries.map(e => FirebaseAPI.saveWorkEntry({ ...e, ...owner })),
       ]);
-
       setImportData('');
       setShowImport(false);
       alert('Gögn flutt inn!');
-    } catch (e) {
-      alert('Villa í JSON sniði');
+    } catch {
+      alert('Innflutningur tókst ekki');
     }
   };
 
