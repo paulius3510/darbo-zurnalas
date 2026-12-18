@@ -171,9 +171,8 @@ function PublicInvoiceView({ projectId }: { projectId: string }) {
             ) : (
               sortedMaterials.map((m, idx) => (
                 <div key={idx} className="flex justify-between py-2 text-sm border-b border-gray-100">
-                  <span className="text-gray-600 w-24">{formatDate(m.date)}</span>
-                  <span className="flex-1 mx-3 truncate">{m.name} {m.quantity && <span className="text-gray-400">({m.quantity})</span>}</span>
-                  <span className="font-medium">{formatCurrency(m.amount)}</span>
+                  <span className="flex-1 mr-3">{m.name} {m.quantity && <span className="text-gray-400 whitespace-nowrap">({m.quantity})</span>}</span>
+                  <span className="font-medium whitespace-nowrap">{formatCurrency(m.amount)}</span>
                 </div>
               ))
             )}
@@ -922,9 +921,8 @@ export default function WorkHoursJournal() {
                     ) : (
                       sortByDate(selectedProject.materials).map(m => (
                         <div key={m.id} className="flex justify-between py-2 text-sm border-b border-gray-100">
-                          <span className="text-gray-600">{formatDate(m.date)}</span>
-                          <span className="flex-1 mx-3 truncate">{m.name} {m.quantity && <span className="text-gray-400">({m.quantity})</span>}</span>
-                          <span className="font-medium">{formatCurrency(m.amount)}</span>
+                          <span className="flex-1 mr-3">{m.name} {m.quantity && <span className="text-gray-400 whitespace-nowrap">({m.quantity})</span>}</span>
+                          <span className="font-medium whitespace-nowrap">{formatCurrency(m.amount)}</span>
                         </div>
                       ))
                     )}
