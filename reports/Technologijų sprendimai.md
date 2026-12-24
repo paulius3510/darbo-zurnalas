@@ -1,6 +1,6 @@
 # Technologijų sprendimai
 
-Sprendimai, kurių priežasčių nematyti iš kodo. Šaltiniai tikrinti 2026-12-12.
+Sprendimai, kurių priežasčių nematyti iš kodo. Šaltiniai tikrinti 2026-12-20.
 
 ## Firebase 13
 
@@ -11,8 +11,9 @@ npm install --min-release-age=7 "firebase@~13.5.0" "@firebase/rules-unit-testing
 ```
 
 - **Nauda:** dešimt Auth pataisų, daugiausia telefonams – iššokantis langas Safari, netikėtas atsijungimas ([auth CHANGELOG](https://raw.githubusercontent.com/firebase/firebase-js-sdk/main/packages/auth/CHANGELOG.md)). 12.x pataisų nebegauna ([palaikymo politika](https://firebase.google.com/policies/changes-to-firebase/versioning-and-maintenance)).
-- **Kaina:** apie 70 kB gzip didesnis rinkinys (išmatuota su 13.4.0). Augimas prasidėjo nuo 12.15.0, atsisakyti jo negalima ([#10424](https://github.com/firebase/firebase-js-sdk/issues/10424)).
+- **Kaina:** apie 72 kB gzip didesnis rinkinys (išmatuota su 13.5.0). Augimas prasidėjo nuo 12.15.0, atsisakyti jo negalima ([#10424](https://github.com/firebase/firebase-js-sdk/issues/10424)).
 - **13.3.0 ir 13.4.0 netinka:** atsijungęs naudotojas po perkrovimo vėl prijungiamas ([#10691](https://github.com/firebase/firebase-js-sdk/issues/10691)).
+- **13.5.x neimti, kol atvira [#10826](https://github.com/firebase/firebase-js-sdk/issues/10826):** lėtame telefone prisijungimas nepavyksta su `DB_TIMEOUT`, jei įrašymas į IndexedDB trunka ilgiau nei 2,5 s.
 - **Patikrinti po atnaujinimo:** prisijungimą, atsijungimą ir perkrovimą, paleidimą be ryšio telefone.
 
 ## Kas pasirinkta ir kodėl
